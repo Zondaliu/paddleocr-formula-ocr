@@ -1,0 +1,31 @@
+sample,file,verdict,note
+1,ASB_Bey_04_Bildsignale_V109_p0020_b01.png,content error,"Added a term above the second '=' that is not in the image (the slide has an arrow there); box placement also wrong"
+2,ASB_Bey_06_Vorverarbeitung_V73_p0040_b02.png,correct,
+3,ASB_Bey_09_Morphologie_V59_p0032_b01.png,formatting only,"Upright G and S became bold"
+4,ASB_Bey_09_Morphologie_V59_p0045_b01.png,correct,
+5,ASB_Bey_12_Multiskalenanalyse_V41_p0019_b01.png,correct,
+6,ASB_Bey_04_Bildsignale_V109_p0010_b01.png,content error,"German note under the brace garbled and cut off ('... von g(x) an der Stelle x0' missing); letters spaced apart"
+7,ASB_Bey_04_Bildsignale_V109_p0116_b03.png,content error,"2D convolution '**' read as '\ast' plus an extra tau"
+8,ASB_Bey_11_Detektion_V65_p0013_b05.png,content error,"Bold vector o read as the digit 0"
+9,ASB_Bey_11_Detektion_V65_p0054_b01.png,formatting only,"Space missing between 'auflösen' and 'nach'"
+10,ASB_Bey_10_Texturanalyse_V41_p0035_b01.png,content error,"Unbalanced brace (does not compile); subscript d,ij turned into a second matrix row"
+11,ASB_Bey_08_Segmentierung_V95_p0048_b02.png,correct,
+12,ASB_Bey_10_Texturanalyse_V41_p0043_b03.png,correct,
+13,ASB_Bey_10_Texturanalyse_V41_p0022_b03.png,formatting only,"Italic g and e became bold"
+14,ASB_Bey_09_Morphologie_V59_p0023_b01.png,content error,"Complement bar placed over G only instead of over G∘S^R; bar over the bracket dropped"
+15,ASB_Bey_11_Detektion_V65_p0010_b01.png,correct,
+16,ASB_Bey_08_Segmentierung_V95_p0069_b01.png,content error,"'**' written as '\**', which renders as a single '*'"
+17,ASB_Bey_04_Bildsignale_V109_p0139_b01.png,correct,
+18,ASB_Bey_02_Sensoren_V133_p0013_b01.png,formatting only,"German words typeset as math italics without \text"
+19,ASB_Bey_11_Detektion_V65_p0034_b01.png,correct,
+20,ASB_Bey_03_Licht_Farbe_V81_p0012_b01.png,correct,
+21,ASB_Bey_04_Bildsignale_V109_p0015_b04.png,correct,
+22,ASB_Bey_06_Vorverarbeitung_V73_p0005_b03.png,correct,
+23,ASB_Bey_03_Licht_Farbe_V81_p0094_b01.png,correct,
+24,ASB_Bey_08_Segmentierung_V95_p0081_b01.png,content error,"'Länge' read as 'Längle'"
+25,ASB_Bey_02_Sensoren_V133_p0032_b01.png,correct,
+26,ASB_Bey_06_Vorverarbeitung_V73_p0036_b01.png,correct,
+27,ASB_Bey_04_Bildsignale_V109_p0107_b01.png,correct,
+28,ASB_Bey_08_Segmentierung_V95_p0024_b01.png,correct,
+29,ASB_Bey_04_Bildsignale_V109_p0145_b01.png,correct,
+30,ASB_Bey_07_Bildrestauration_V41_p0004_b01.png,correct,

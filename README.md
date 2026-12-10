@@ -26,6 +26,21 @@ A failed image gets one attempt per run, up to three attempts in total. Use `-Re
 
 ## Results and review
 
-The LM Studio run returned LaTeX for all 688 images. I haven't measured transcription accuracy across the full set. One error I found while reviewing the notes was the German label *vektorielles Bild*, which came back with spaces between individual letters.
+The LM Studio run returned LaTeX for all 688 images. To estimate accuracy, I drew a random sample of 30 (Python `random.seed(2026)`) and compared each image with its rendered LaTeX. The verdict for every sample is in [review.csv](review.csv).
+
+| Verdict | Count |
+| --- | --- |
+| Correct | 18 |
+| Formatting only (bold or italic changed, missing space; same meaning) | 4 |
+| Content error (wrong symbol, wrong structure, wrong text) | 8 |
+
+So 22 of 30 (73%) were usable without edits to the maths. The 8 errors cluster in a few places:
+
+- **German text inside formulas** (2): a note cut off with its letters spaced apart, and *Länge* read as *Längle*. The full set has more, e.g. *vektorielles Bild* came back with spaces between individual letters.
+- **The lecture's 2D convolution operator** `**` (2): read as `\ast` with an extra symbol, or as `\**`, which renders as a single star.
+- **Look-alike symbols and structure** (3): a bold vector **o** read as 0, a complement bar placed over the wrong part, and a subscript turned into a matrix row with an unbalanced brace, so that output does not compile.
+- **Slide annotations** (1): the model invented a term where the slide had an arrow pointing at the equation.
+
+For my notes this meant: trust the plain equations, but check every formula that contains German words, `**` or overbars.
 
 The four examples use separately rendered PNGs and the same PaddleOCR-VL 1.6 GGUF model and vision projector, served locally with llama.cpp. In the matrix example, the model transcribed all four entries correctly but changed the italic *A* to bold.
