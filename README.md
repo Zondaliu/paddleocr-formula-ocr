@@ -2,7 +2,7 @@
 
 I used this PowerShell script to transcribe **688 equation images** for my image-processing course notes. It sends each PNG to a local PaddleOCR-VL server and writes a Markdown file with the image followed by its LaTeX.
 
-[Four example images and their LaTeX transcriptions](examples/results.md)
+I ran OCR locally so the lecture material stayed on my machine. I left the original 688 crops out of this repository because the lecture slides are copyrighted. The [four example images and their LaTeX transcriptions](examples/results.md) use equations rendered specifically for this project.
 
 ## Run a sample, then the batch
 
@@ -14,11 +14,13 @@ Use Windows PowerShell 5.1 or PowerShell 7. Start the local server in LM Studio 
 .\run_formula_ocr.ps1             # Finish the same folder
 ```
 
-Open `examples/ocr-results.md` in a Markdown viewer with math support. For your own images, pass `-ImageDirectory 'C:\my-equations'`. The script reads PNG files directly inside that folder and saves the report and checkpoint beside them.
+I start with `-Limit 2` so I can check the rendered fractions and subscripts in `examples/ocr-results.md` before processing the rest of the folder. For your own images, pass `-ImageDirectory 'C:\my-equations'`. The script reads PNG files directly inside that folder and saves the report and checkpoint beside them.
 
 ## Resuming a batch
 
-The script sends one image at a time with the prompt `Formula Recognition:`. After each attempt, it updates `.formula_ocr_state.json` and `ocr-results.md`. Run the same command after an interruption. With the same server and model, completed files are skipped if their names and SHA-256 hashes still match.
+The script sends one image at a time with the prompt `Formula Recognition:`. I set `temperature` to `0` to reduce sampling variation when transcribing the same equation twice.
+
+After each attempt, the script updates `.formula_ocr_state.json` and `ocr-results.md`. Run the same command after an interruption. With the same server and model, completed files are skipped if their names and SHA-256 hashes still match.
 
 A failed image gets one attempt per run, up to three attempts in total. Use `-RetryFailed` for another attempt after that, or `-ReprocessAll` to start over.
 
