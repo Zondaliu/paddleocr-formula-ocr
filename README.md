@@ -1,20 +1,35 @@
-# Local formula OCR with PaddleOCR-VL
+# Boxed formulas from PDF to LaTeX
 
-I used this PowerShell script to transcribe **688 equation images** for my image-processing course notes. It sends each PNG to a local PaddleOCR-VL server and writes a Markdown file with the image followed by its LaTeX.
+My lecturer boxed the key formulas in our image-processing slides. I wanted to extract all of those formulas, turn them into editable LaTeX, and collect them in a separate set of revision notes.
 
-I ran OCR locally so the lecture material stayed on my machine. I left the original 688 crops out of this repository because the lecture slides are copyrighted. The [four example images and their LaTeX transcriptions](examples/results.md) use equations rendered specifically for this project.
+The Python script finds and crops the formula boxes in the PDF. The PowerShell script sends those crops to a local PaddleOCR-VL server and writes a Markdown report with each image next to its LaTeX.
 
-## Run a sample, then the batch
+I ran both steps locally, so the lecture material stayed on my computer. I left the original 688 crops out of the repository because the lecture slides are copyrighted. See the [sample PDF](examples/boxed-formulas.pdf) and [example transcriptions](examples/results.md).
 
-Use Windows PowerShell 5.1 or PowerShell 7. Start the local server in LM Studio and load the vision model `paddleocr-vl-1.6`. The client defaults to `http://localhost:1234`. For another compatible vision server, pass its base URL with `-ServerBaseUrl` and its served model ID with `-Model`.
+## Extract formulas from a PDF
+
+Run the following from the repository root in PowerShell with Python 3.11 or later.
 
 ```powershell
-.\run_formula_ocr.ps1 -CheckOnly  # Count the example PNGs without sending requests
-.\run_formula_ocr.ps1 -Limit 2    # Recognize the first two pending images
-.\run_formula_ocr.ps1             # Finish the same folder
+python -m pip install -r requirements.txt
+python .\extract_boxed_formulas.py .\examples\boxed-formulas.pdf --output .\formula-crops
 ```
 
-I start with `-Limit 2` so I can check the rendered fractions and subscripts in `examples/ocr-results.md` before processing the rest of the folder. For your own images, pass `-ImageDirectory 'C:\my-equations'`. The script reads PNG files directly inside that folder and saves the report and checkpoint beside them.
+The sample produces two PNGs. For a batch, list the PDFs before `--output` and choose a new output directory. In `boxed-formulas_p0001_b02.png`, `p0001` is the PDF page and `b02` is the second detected box on that page, numbered from top to bottom and then left to right.
+
+Running the extractor with its default settings on the 12 lecture PDFs reproduced all 688 crops used for OCR, with matching box coordinates, filenames, and image dimensions.
+
+The detector reads filled rectangles and paths with `pdfplumber`. By default it keeps the slides’ pale yellow (`#FFFFCC`), filters by box size and by the presence of at least three characters in common math fonts, then crops the rendered page with PDFium and Pillow. It discards crops with too few dark pixels. Use `--color FFFF99` for a different RGB fill or `--min-math-chars 0` for boxes whose contents are embedded as images or use a different font. The PDF needs to contain the colored boxes as vector shapes.
+
+## Transcribe the crops locally
+
+Use Windows PowerShell 5.1 or PowerShell 7. Start the local server in LM Studio and load `paddleocr-vl-1.6`. The client defaults to `http://localhost:1234`. For another compatible vision server, pass its base URL with `-ServerBaseUrl` and its served model ID with `-Model`.
+
+```powershell
+.\run_formula_ocr.ps1 -ImageDirectory .\formula-crops
+```
+
+Open `formula-crops/ocr-results.md` to check the crops and copy the LaTeX into your notes. Pass `-Limit 2` to check the first two results before processing the rest of a batch. For PNGs you already have, point `-ImageDirectory` at their folder or omit it to use the four files in `examples/`. Add `-CheckOnly` to count the PNGs without calling the server.
 
 ## Resuming a batch
 

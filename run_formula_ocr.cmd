@@ -1,4 +1,5 @@
 @echo off
+rem Transcribe cropped formulas to editable LaTeX for study notes.
 setlocal
 where pwsh.exe >nul 2>nul
 if errorlevel 1 (

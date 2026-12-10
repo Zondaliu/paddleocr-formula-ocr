@@ -1,4 +1,5 @@
 #requires -Version 5.1
+# Transcribe formulas boxed in the lecture slides to editable LaTeX for study notes.
 [CmdletBinding()]
 param(
     [string]$ImageDirectory,
@@ -72,7 +73,7 @@ function Save-Progress {
     $report = [Text.StringBuilder]::new()
     $success = @($ordered | Where-Object status -eq 'success').Count
     $failed = $ordered.Count - $success
-    [void]$report.AppendLine("# Formula OCR`n`nModel: $Model | Completed: $success | Failed: $failed | Pending: $($images.Count - $ordered.Count)")
+    [void]$report.AppendLine("# Formula OCR`n`nThe source crops and editable LaTeX below can be used to compile formula study notes.`n`nModel: $Model | Completed: $success | Failed: $failed | Pending: $($images.Count - $ordered.Count)")
     foreach ($entry in $ordered) {
         $link = [Uri]::EscapeDataString($entry.file)
         [void]$report.AppendLine("`n## $($entry.file)`n`n![Input](./$link)`n")

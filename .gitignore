@@ -3,3 +3,6 @@
 .formula_ocr.lock
 ocr-results.md
 ocr-results.md.tmp
+__pycache__/
+.venv/
+/formula-crops/
