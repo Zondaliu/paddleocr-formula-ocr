@@ -1,6 +1,6 @@
 # Example transcriptions
 
-Each PNG was rendered specifically for this project. The code blocks preserve the text returned by PaddleOCR-VL 1.6. Compare the image with the transcription before using the LaTeX.
+Each code block shows the raw LaTeX returned by PaddleOCR-VL 1.6 for the PNG above it.
 
 ## State update
 
@@ -10,8 +10,6 @@ Each PNG was rendered specifically for this project. The code blocks preserve th
 \[x_{k+1}=A x_{k}+B u_{k}\]
 ~~~
 
-The indices on x and u and the k+1 term match the source.
-
 ## Transfer function
 
 ![Transfer function](./02-fraction.png)
@@ -19,8 +17,6 @@ The indices on x and u and the k+1 term match the source.
 ~~~latex
 \[G(s)={\frac{3s+2}{s^{2}+4s+5}}\]
 ~~~
-
-The numerator and quadratic denominator retain their grouping.
 
 ## Definite integral
 
@@ -30,7 +26,7 @@ The numerator and quadratic denominator retain their grouping.
 \[\int_{0}^{1}t^{2}d t={\textstyle{\frac{1}{3}}}\]
 ~~~
 
-The limits, exponent and fraction match the source. The model inserted a typographical style command.
+The model added `\textstyle` to the fraction.
 
 ## State transition matrix
 
@@ -40,4 +36,4 @@ The limits, exponent and fraction match the source. The model inserted a typogra
 \[\boldsymbol{A}=\left[\begin{array}{l l}{1}&{h}\\ {0}&{1}\end{array}\right]\]
 ~~~
 
-Both rows and all four entries match. The input uses a regular italic A. The model added bold styling.
+The input uses an italic *A*. The model added `\boldsymbol`.
