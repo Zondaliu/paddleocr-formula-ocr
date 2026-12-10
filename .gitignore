@@ -1,0 +1,5 @@
+.formula_ocr_state.json
+.formula_ocr_state.json.tmp
+.formula_ocr.lock
+ocr-results.md
+ocr-results.md.tmp
